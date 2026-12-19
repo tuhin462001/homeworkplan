@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Web Development — Homework Plan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--navy:#142d4e;--blue:#2563eb;--teal:#0f766e;--ink:#172536;--muted:#637286;--bg:#f4f7fb;--line:#e3eaf2;--white:#fff;--soft:#edf4ff;--shadow:0 14px 40px rgba(24,48,78,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Inter',sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer}.container{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:linear-gradient(120deg,#102846,#1e4977 65%,#0f766e);color:#fff;padding:26px 0 58px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:46px}
+.brand{font:800 18px Inter,sans-serif;letter-spacing:.2px}.brand span{color:#8fe3d5}
+.navlinks{display:flex;gap:22px}.navlinks a{color:#dbeafe;text-decoration:none;font-size:14px}.navlinks a:hover{color:#fff}
+.hero{max-width:760px}.eyebrow{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:5px 13px;color:#d6fff5;font-size:13px}
+h1{font:800 clamp(32px,5vw,54px)/1.15 Inter,'Hind Siliguri',sans-serif;margin:18px 0 14px;letter-spacing:-1.3px}
+.hero p{font-size:18px;color:#e1ebf6;max-width:670px;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{border:0;border-radius:11px;padding:11px 18px;font-weight:700}.btn-primary{background:#fff;color:var(--navy)}.btn-ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff55}
+main{padding:34px 0 70px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-65px;position:relative}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}.stat strong{display:block;font:800 28px Inter,sans-serif;color:var(--blue)}.stat span{color:var(--muted);font-size:14px}
+.section{margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section h2{font-size:27px;line-height:1.25;margin:0;color:var(--navy)}.section-head p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 5px 20px #18304e08;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}.number{width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font:800 15px Inter,sans-serif;flex:none}.card h3{font-size:20px;margin:0;color:var(--navy)}.tag{margin-left:auto;border-radius:999px;background:#e8f6f3;color:var(--teal);padding:4px 10px;font-size:12px;white-space:nowrap}
+.card p{margin:8px 0;color:var(--muted)}.detail{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.detail b{color:var(--ink);font-weight:700}.detail p{font-size:14px;margin:4px 0}
+.demo{border-left:4px solid var(--teal)}.demo .number{background:#e7f6f2;color:var(--teal)}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.tool{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:center;font-weight:700;color:var(--navy)}.tool small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:3px}
+.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.step strong{display:block;color:var(--blue);font:800 13px Inter,sans-serif;margin-bottom:7px}.step b{display:block;color:var(--navy)}.step p{font-size:13px;color:var(--muted);margin:5px 0 0}
+.note{background:#fff8e8;border:1px solid #f3dfad;color:#76551a;border-radius:14px;padding:15px 18px;margin-top:18px;font-size:14px}
+footer{background:#102846;color:#d5e2f0;padding:22px 0;text-align:center;font-size:13px}
+.searchbar{display:flex;gap:10px;align-items:center;margin:16px 0}.searchbar input{width:100%;max-width:340px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;background:#fff;outline:none}.searchbar input:focus{border-color:var(--blue)}
+.filter{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 12px;border-radius:9px}.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.empty{display:none;padding:20px;background:#fff;border-radius:12px;color:var(--muted);text-align:center}
+@media(max-width:800px){.tools{grid-template-columns:repeat(3,1fr)}.workflow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.navlinks{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr;gap:9px;margin-top:-40px}.stat{padding:12px 16px}.stat strong{font-size:23px}.section-head{display:block}.tools{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:1fr}.hero p{font-size:16px}header{padding-bottom:55px}}
+@media print{body{background:#fff}.navlinks,.actions,.searchbar,footer{display:none!important}header{padding:20px 0;background:#142d4e!important;print-color-adjust:exact}.stats{margin-top:15px}.card,.stat{box-shadow:none;break-inside:avoid}.section{margin-top:25px}.grid{gap:10px}.container{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container">
+  <nav><div class="brand">AI<span>•</span>WEB LAB</div><div class="navlinks"><a href="#demos">ক্লাস ডেমো</a><a href="#homework">হোমওয়ার্ক</a><a href="#tools">AI Tools</a><a href="#submit">জমা দেওয়ার নিয়ম</a></div></nav>
+  <div class="hero">
+   <span class="eyebrow">কর্মীদের জন্য প্রজেক্টভিত্তিক প্রশিক্ষণ</span>
+   <h1>AI দিয়ে ওয়েবসাইট তৈরি শেখো</h1>
+   <p>HTML, CSS ও JavaScript ব্যবহার করে ছোট ছোট বাস্তব প্রজেক্ট তৈরি করো। ChatGPT, Grok, Gemini, Z.ai ও DeepSeek-কে শেখার সহকারী হিসেবে ব্যবহার করো।</p>
+   <div class="actions"><button class="btn btn-primary" onclick="document.querySelector('#homework').scrollIntoView()">হোমওয়ার্ক দেখো ↓</button><button class="btn btn-ghost" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button></div>
+  </div>
+ </div>
+</header>
+<main class="container">
+ <div class="stats">
+  <div class="stat"><strong>২টি</strong><span>ক্লাসে দেখানোর ডেমো</span></div>
+  <div class="stat"><strong>১০টি</strong><span>ব্যক্তিগত হোমওয়ার্ক প্রজেক্ট</span></div>
+  <div class="stat"><strong>৫টি</strong><span>ব্যবহারের জন্য AI টুল</span></div>
+ </div>
+
+ <section class="section" id="demos">
+  <div class="section-head"><div><h2>ক্লাসে দেখানোর ২টি প্রজেক্ট</h2><p>প্রশিক্ষক প্রথমে তৈরি করে দেখাবেন, এরপর কর্মীরা নিজেরা অনুশীলন করবে।</p></div></div>
+  <div class="grid">
+   <article class="card demo"><div class="card-top"><div class="number">01</div><h3>Personal Profile Card</h3><span class="tag">ক্লাস ডেমো ১</span></div><p>নিজের পরিচিতি দেখানোর একটি সুন্দর ওয়েব কার্ড তৈরি করবে।</p><div class="detail"><p><b>ফিচার:</b> প্রোফাইল ছবি, নাম, পদবি, সংক্ষিপ্ত পরিচিতি, সোশ্যাল লিংক ও Contact বাটন।</p><p><b>শিখবে:</b> HTML elements, CSS color, margin, padding, Flexbox, hover effect এবং JavaScript button click।</p><p><b>ক্লাস টাস্ক:</b> নিজের ছবি ও তথ্য দিয়ে কার্ড তৈরি করবে।</p></div></article>
+   <article class="card demo"><div class="card-top"><div class="number">02</div><h3>Interactive To-Do List</h3><span class="tag">ক্লাস ডেমো ২</span></div><p>দৈনন্দিন কাজ যোগ ও পরিচালনার একটি ছোট অ্যাপ তৈরি করবে।</p><div class="detail"><p><b>ফিচার:</b> নতুন কাজ যোগ, কাজ সম্পন্ন চিহ্নিত, Delete বাটন এবং মোট কাজের সংখ্যা।</p><p><b>শিখবে:</b> Input, button, DOM, functions, events, arrays এবং LocalStorage।</p><p><b>ক্লাস টাস্ক:</b> ব্রাউজার বন্ধ করে আবার খুললেও কাজের তালিকা সংরক্ষিত থাকবে।</p></div></article>
+  </div>
+ </section>
+
+ <section class="section" id="homework">
+  <div class="section-head"><div><h2>কর্মীদের ১০টি হোমওয়ার্ক প্রজেক্ট</h2><p>সহজ থেকে চ্যালেঞ্জিং—ধাপে ধাপে তৈরি করো।</p></div></div>
+  <div class="searchbar"><input id="search" type="search" placeholder="প্রজেক্ট খুঁজুন..." aria-label="প্রজেক্ট খুঁজুন"><button class="filter active" data-filter="all">সব</button><button class="filter" data-filter="সহজ">সহজ</button><button class="filter" data-filter="মধ্যম">মধ্যম</button><button class="filter" data-filter="চ্যালেঞ্জ">চ্যালেঞ্জ</button></div>
+  <div class="grid" id="projectGrid">
+   <article class="card project" data-level="সহজ"><div class="card-top"><div class="number">01</div><h3>Digital Business Card</h3><span class="tag">সহজ</span></div><p>নাম, ছবি ও যোগাযোগের তথ্যসহ ডিজিটাল পরিচিতি কার্ড।</p><div class="detail"><p><b>ফিচার:</b> নাম, ছবি, পদবি, ফোন, ইমেইল ও সোশ্যাল মিডিয়া লিংক।</p><p><b>শিখবে:</b> HTML structure, CSS styling, Flexbox ও link।</p><p><b>হোমওয়ার্ক:</b> নিজের বা কাল্পনিক প্রতিষ্ঠানের তথ্য দিয়ে কার্ড বানাও।</p></div></article>
+   <article class="card project" data-level="সহজ"><div class="card-top"><div class="number">02</div><h3>Simple Calculator</h3><span class="tag">সহজ</span></div><p>চারটি মৌলিক হিসাব করতে পারে এমন ক্যালকুলেটর।</p><div class="detail"><p><b>ফিচার:</b> যোগ, বিয়োগ, গুণ, ভাগ, Clear ও Delete বাটন।</p><p><b>শিখবে:</b> JavaScript variable, operator, function ও condition।</p><p><b>হোমওয়ার্ক:</b> নিজের ডিজাইন তৈরি করো এবং শূন্য দিয়ে ভাগের ভুল সামলাও।</p></div></article>
+   <article class="card project" data-level="সহজ"><div class="card-top"><div class="number">03</div><h3>Digital Clock</h3><span class="tag">সহজ</span></div><p>সময় ও তারিখ দেখানোর একটি লাইভ ঘড়ি।</p><div class="detail"><p><b>ফিচার:</b> বর্তমান সময়, তারিখ, বার এবং ১২/২৪ ঘণ্টা ফরম্যাট।</p><p><b>শিখবে:</b> Date object, setInterval ও JavaScript formatting।</p><p><b>হোমওয়ার্ক:</b> ঘড়ির ডিজাইন করো এবং ১২/২৪ ঘণ্টা পরিবর্তনের অপশন যোগ করো।</p></div></article>
+   <article class="card project" data-level="সহজ"><div class="card-top"><div class="number">04</div><h3>Restaurant Menu Website</h3><span class="tag">সহজ</span></div><p>একটি রেস্টুরেন্টের খাবারের মেনু ওয়েবসাইট।</p><div class="detail"><p><b>ফিচার:</b> কমপক্ষে ৬টি খাবারের ছবি, নাম, বিবরণ, দাম ও ক্যাটাগরি।</p><p><b>শিখবে:</b> CSS Grid/Flexbox, card design, array ও DOM।</p><p><b>হোমওয়ার্ক:</b> নিজের পছন্দের রেস্টুরেন্টের জন্য মেনু তৈরি করো।</p></div></article>
+   <article class="card project" data-level="মধ্যম"><div class="card-top"><div class="number">05</div><h3>Product Landing Page</h3><span class="tag">মধ্যম</span></div><p>একটি পণ্য পরিচিতি ও বিক্রির জন্য এক পৃষ্ঠার ওয়েবসাইট।</p><div class="detail"><p><b>ফিচার:</b> পণ্যের ছবি, বৈশিষ্ট্য, দাম, Buy Now বাটন ও responsive layout।</p><p><b>শিখবে:</b> Responsive CSS, layout, button ও DOM interaction।</p><p><b>হোমওয়ার্ক:</b> একটি পণ্য বেছে নিয়ে মোবাইল ও ডেস্কটপ উপযোগী পেজ বানাও।</p></div></article>
+   <article class="card project" data-level="মধ্যম"><div class="card-top"><div class="number">06</div><h3>Expense Tracker</h3><span class="tag">মধ্যম</span></div><p>আয়-ব্যয়ের হিসাব রাখার ছোট অ্যাপ।</p><div class="detail"><p><b>ফিচার:</b> আয়/ব্যয় যোগ, মোট আয়, মোট ব্যয়, ব্যালেন্স ও রেকর্ড Delete।</p><p><b>শিখবে:</b> Array, object, DOM ও LocalStorage।</p><p><b>হোমওয়ার্ক:</b> কমপক্ষে ৫টি নমুনা লেনদেন দিয়ে হিসাব পরীক্ষা করো।</p></div></article>
+   <article class="card project" data-level="মধ্যম"><div class="card-top"><div class="number">07</div><h3>Quiz Application</h3><span class="tag">মধ্যম</span></div><p>বহুনির্বাচনী প্রশ্নের কুইজ অ্যাপ।</p><div class="detail"><p><b>ফিচার:</b> কমপক্ষে ৫টি প্রশ্ন, উত্তর নির্বাচন, পরের প্রশ্ন ও শেষের স্কোর।</p><p><b>শিখবে:</b> Array of objects, condition, function ও event।</p><p><b>হোমওয়ার্ক:</b> নিজের তৈরি ৫টি প্রশ্ন যোগ করো এবং সঠিক/ভুল উত্তর দেখাও।</p></div></article>
+   <article class="card project" data-level="মধ্যম"><div class="card-top"><div class="number">08</div><h3>Weather App</h3><span class="tag">মধ্যম</span></div><p>শহরের নাম দিয়ে আবহাওয়ার তথ্য দেখানোর অ্যাপ।</p><div class="detail"><p><b>ফিচার:</b> শহর সার্চ, তাপমাত্রা, আবহাওয়ার অবস্থা ও error message।</p><p><b>শিখবে:</b> Fetch API, JSON, async/await ও error handling।</p><p><b>হোমওয়ার্ক:</b> প্রথমে নমুনা তথ্য দিয়ে বানাও, পরে একটি Weather API যুক্ত করো।</p></div></article>
+   <article class="card project" data-level="মধ্যম"><div class="card-top"><div class="number">09</div><h3>Simple Chatbot Interface</h3><span class="tag">মধ্যম</span></div><p>মেসেজ আদান-প্রদানের একটি Chatbot ইন্টারফেস।</p><div class="detail"><p><b>ফিচার:</b> Message input, Send বাটন, User/Bot bubble ও chat history।</p><p><b>শিখবে:</b> DOM, events, arrays ও message rendering।</p><p><b>হোমওয়ার্ক:</b> প্রথমে নির্দিষ্ট নিয়মভিত্তিক উত্তর দিয়ে চালু করো।</p></div></article>
+   <article class="card project" data-level="চ্যালেঞ্জ"><div class="card-top"><div class="number">10</div><h3>AI Writing Assistant</h3><span class="tag">চ্যালেঞ্জ</span></div><p>AI-এর সাহায্যে লেখা তৈরির একটি ওয়েব অ্যাপ।</p><div class="detail"><p><b>ফিচার:</b> Prompt input, Generate বাটন, ফলাফল প্রদর্শন ও Copy বাটন।</p><p><b>শিখবে:</b> Fetch API, JSON, async/await, backend ও API security।</p><p><b>হোমওয়ার্ক:</b> প্রথমে mock response দিয়ে UI বানাও; পরে নিরাপদ backend দিয়ে AI API যুক্ত করো।</p></div></article>
+  </div>
+  <div class="empty" id="empty">কোনো প্রজেক্ট পাওয়া যায়নি। অন্য নামে খুঁজে দেখো।</div>
+ </section>
+
+ <section class="section" id="tools">
+  <div class="section-head"><div><h2>ব্যবহারের জন্য AI টুল</h2><p>প্রতিটি টুলকে কোড শেখা, ব্যাখ্যা ও সমস্যা সমাধানের সহকারী হিসেবে ব্যবহার করো।</p></div></div>
+  <div class="tools">
+   <div class="tool">ChatGPT<small>শেখা ও কোড ব্যাখ্যা</small></div><div class="tool">Grok<small>বিকল্প সমাধান</small></div><div class="tool">Gemini<small>আইডিয়া ও কোড রিভিউ</small></div><div class="tool">Z.ai<small>কোড ও UI খসড়া</small></div><div class="tool">DeepSeek<small>লজিক ও বাগ বিশ্লেষণ</small></div>
+  </div>
+ </section>
+
+ <section class="section" id="submit">
+  <div class="section-head"><div><h2>AI ব্যবহার করে কাজের ধাপ</h2><p>কোড কপি নয়—বুঝে তৈরি ও পরীক্ষা করাই মূল লক্ষ্য।</p></div></div>
+  <div class="workflow">
+   <div class="step"><strong>STEP 01</strong><b>পরিকল্পনা</b><p>AI-কে ফিচার ও পেজের কাঠামো সাজাতে বলো।</p></div>
+   <div class="step"><strong>STEP 02</strong><b>কোড তৈরি</b><p>HTML, CSS ও JavaScript আলাদা ফাইলে চাও।</p></div>
+   <div class="step"><strong>STEP 03</strong><b>বোঝা</b><p>কোডের গুরুত্বপূর্ণ অংশ বাংলায় ব্যাখ্যা চাও।</p></div>
+   <div class="step"><strong>STEP 04</strong><b>পরীক্ষা</b><p>ব্রাউজারে চালাও; error হলে AI-কে দেখাও।</p></div>
+   <div class="step"><strong>STEP 05</strong><b>নিজস্ব উন্নয়ন</b><p>কমপক্ষে ২টি নতুন ফিচার বা ডিজাইন পরিবর্তন করো।</p></div>
+  </div>
+  <div class="note"><b>নিরাপত্তা:</b> প্রকৃত AI API যুক্ত করার সময় API Key কখনো সরাসরি HTML বা Frontend JavaScript-এ রাখবে না। নিরাপদ Backend ব্যবহার করবে। AI-এর তৈরি কোডও নিজে পরীক্ষা করবে।</div>
+ </section>
+</main>
+<footer><div class="container">AI Web Development Homework Plan · HTML · CSS · JavaScript</div></footer>
+<script>
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.project')];
+const filters = [...document.querySelectorAll('.filter')];
+const empty = document.getElementById('empty');
+let activeFilter = 'all';
+function updateProjects(){
+ const q = search.value.trim().toLocaleLowerCase();
+ let visible = 0;
+ cards.forEach(card=>{
+  const matchesText = card.innerText.toLocaleLowerCase().includes(q);
+  const matchesLevel = activeFilter === 'all' || card.dataset.level === activeFilter;
+  const show = matchesText && matchesLevel;
+  card.style.display = show ? '' : 'none';
+  if(show) visible++;
+ });
+ empty.style.display = visible ? 'none' : 'block';
+}
+search.addEventListener('input',updateProjects);
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+ filters.forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ activeFilter=btn.dataset.filter;
+ updateProjects();
+}));
+</script>
+</body>
+</html>
